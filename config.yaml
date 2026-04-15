@@ -1,0 +1,73 @@
+# ============================================================
+# SENTINEL AI - System Configuration
+# ============================================================
+
+system:
+  name: "SENTINEL AI"
+  version: "2.0.0"
+  debug: false
+  log_level: "INFO"
+
+video:
+  default_fps: 30
+  frame_width: 1280
+  frame_height: 720
+  buffer_size: 10
+  recording_codec: "mp4v"
+
+detection:
+  model: "yolov8n"           # yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  confidence_threshold: 0.45
+  nms_threshold: 0.4
+  device: "cpu"              # cpu / cuda / mps
+  classes_of_interest:
+    - person
+    - car
+    - truck
+    - bus
+    - backpack
+    - handbag
+    - knife
+    - cell phone
+
+tracking:
+  algorithm: "sort"          # sort / bytetrack
+  max_age: 30
+  min_hits: 3
+  iou_threshold: 0.3
+
+behavior:
+  loitering_threshold_seconds: 10
+  running_speed_threshold: 8.0      # pixels/frame
+  crowd_density_threshold: 5        # persons in zone
+  anomaly_sensitivity: 0.7          # 0-1 scale
+  sequence_length: 30               # frames for LSTM
+
+zones:
+  restricted_areas: []              # defined via UI
+  alert_on_intrusion: true
+
+alerts:
+  visual: true
+  audio: true
+  email: false
+  sms: false
+  auto_record_on_alert: true
+  alert_cooldown_seconds: 30
+
+database:
+  type: "sqlite"
+  path: "logs/sentinel.db"
+  retention_days: 30
+
+dashboard:
+  theme: "dark"
+  refresh_rate_ms: 100
+  max_graph_points: 200
+  heatmap_resolution: 50
+
+performance:
+  low_resource_mode: false
+  max_fps: 30
+  skip_frames: 1                    # process every N frames
+  resize_factor: 1.0               # 0.5 = half resolution
